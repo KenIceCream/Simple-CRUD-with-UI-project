@@ -1,13 +1,16 @@
 <?php
-include 'components/pdo.php';
+include "components/pdo.php";
 
-$sql = "DELETE FROM users WHERE id = ?";
-$stmt = $pdo->prepare($sql);
+if (!isset($_GET['id'])) {
+    header("Location: view.php");
+    exit;
+}
 
-$id = 3; // change this to the id you want to delete
+$id = $_GET['id'];
 
+$stmt = $pdo->prepare("DELETE FROM users WHERE id = ?");
 $stmt->execute([$id]);
 
-echo "Deleted rows: " . $stmt->rowCount();
-
+header("Location: view.php");
+exit;
 ?>

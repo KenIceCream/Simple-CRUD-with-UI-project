@@ -27,17 +27,25 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <table class="table table-striped table-hover align-middle mb-0">
               <thead class="table-light">
                 <tr>
-                  <th scope="col">ID</th>
-                  <th scope="col">First Name</th>
-                  <th scope="col">Last Name</th>
+                  <th>ID</th>
+                  <th>First Name</th>
+                  <th>Last Name</th>
+                  <th class="text-center">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 <?php foreach ($users as $user): ?>
                   <tr>
-                    <td><?php echo htmlspecialchars((string) $user["id"], ENT_QUOTES, "UTF-8"); ?></td>
-                    <td><?php echo htmlspecialchars($user["firstname"], ENT_QUOTES, "UTF-8"); ?></td>
-                    <td><?php echo htmlspecialchars($user["lastname"], ENT_QUOTES, "UTF-8"); ?></td>
+                    <td><?php echo htmlspecialchars($user["id"]); ?></td>
+                    <td><?php echo htmlspecialchars($user["firstname"]); ?></td>
+                    <td><?php echo htmlspecialchars($user["lastname"]); ?></td>
+                    <td class="text-center">
+                      <a href="update.php?id=<?php echo $user['id']; ?>" class="btn btn-warning btn-sm">Edit</a>
+                      <a href="delete.php?id=<?php echo $user['id']; ?>" class="btn btn-danger btn-sm"
+                        onclick="return confirm('Are you sure you want to delete this user?');">
+                        Delete
+                      </a>
+                    </td>
                   </tr>
                 <?php endforeach; ?>
               </tbody>
